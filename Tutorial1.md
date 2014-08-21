@@ -1,0 +1,90 @@
+Tutorial 1 Json RPC Server撰写方法（最佳实践）
+=======
+
+以 demos/server-demo 为例
+
+## 提供的服务接口 ##
+
+	package com.github.knightliao.hermesjsonrpc.demo.server;
+	
+	/**
+	 * 
+	 * @author liaoqiqi
+	 * @version 2014-8-21
+	 */
+	public interface DemoServiceDriver {
+	
+	    int getRandom();
+	}
+
+## 提供的服务接口实现 ##
+
+	package com.github.knightliao.hermesjsonrpc.demo.server;
+	
+	import org.springframework.stereotype.Service;
+	
+	import com.github.knightliao.apollo.utils.common.RandomUtil;
+	
+	/**
+	 * 
+	 * @author liaoqiqi
+	 * @version 2014-8-21
+	 */
+	@Service(value = "demoService")
+	public class DemoService implements DemoServiceDriver {
+	
+	    public int getRandom() {
+	
+	        return RandomUtil.random(0, 1000000);
+	    }
+	
+	}
+
+## 使用 Spring的AOP代理工厂：ProxyFactoryBean ##
+
+在 applicationContext.xml 里添加：
+
+	    <bean id="apiInternalProxyBase" class="org.springframework.aop.framework.ProxyFactoryBean"
+	        abstract="true">
+	    </bean>
+	
+	    <bean id="demoServiceProxy" parent="apiInternalProxyBase">
+	        <property name="target" ref="demoService"></property>
+	        <property name="proxyInterfaces"
+	            value="com.github.knightliao.hermesjsonrpc.demo.server.DemoServiceDriver">
+	        </property>
+	    </bean>
+
+这里使用了Spring的AOP利器，target为真正的类，proxyInterfaces为被代理的接口
+
+## 将服务以Servlet的方式暴露 ##
+
+### 添加servlet ###
+
+在web.xml里添加以下信息
+
+    <servlet>
+        <display-name>json-rpc servlet</display-name>
+        <servlet-name>jsonRpcServlet</servlet-name>
+        <servlet-class>com.github.knightliao.hermesjsonrpc.server.RpcServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>jsonRpcServlet</servlet-name>
+        <url-pattern>/export/*</url-pattern>
+    </servlet-mapping>
+
+### 将Servlet与服务进行关联 ###
+
+在 applicationContext.xml 里添加：
+
+	    <bean class="com.github.knightliao.hermesjsonrpc.server.RpcExporter" scope="singleton">
+	        <property name="serviceInterfaceName"
+	            value="com.github.knightliao.hermesjsonrpc.demo.server.DemoServiceDriver" />
+	        <property name="serviceBean">
+	            <ref bean="demoServiceProxy" />
+	        </property>
+	    </bean>
+
+这里意思是将 demoServiceProxy 这个Bean实例 以 demoServiceProxy 接口方式 在 Web Servlet上暴露出来。
