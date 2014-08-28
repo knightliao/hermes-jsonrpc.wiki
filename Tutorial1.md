@@ -40,7 +40,7 @@ Tutorial 1 Json RPC Server撰写方法（最佳实践）
 	
 	}
 
-## 使用 Spring的AOP代理工厂：ProxyFactoryBean ##
+## 使用 Spring的AOP代理工厂来代理此服务 ##
 
 在 applicationContext.xml 里添加：
 
@@ -88,3 +88,13 @@ Tutorial 1 Json RPC Server撰写方法（最佳实践）
 	    </bean>
 
 这里意思是将 demoServiceProxy 这个Bean实例 以 demoServiceProxy 接口方式 在 Web Servlet上暴露出来。
+
+请求以POST方式显露给外面。
+
+## HELP界面：接口信息 ##
+
+在开启服务后，如果大家访问 http://127.0.0.1:8089/export 
+
+就可以看到本服务提供的所有接口详细信息
+
+![](http://ww2.sinaimg.cn/mw1024/60c9620fgw1ejsrcy2lo9j20lj04vdg8.jpg)
