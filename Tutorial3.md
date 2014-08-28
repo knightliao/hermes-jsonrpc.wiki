@@ -53,4 +53,5 @@ HELP（接口信息）一般是不希望不相干人看到的，因此，我们�
         </init-param>
     </servlet>
 
-修改web.xml里的Servlet定义就行了。这样就只有本地才能看到HELP信息
+修改web.xml里的Servlet定义就行了。这样就只有本地才能看到HELP信息。非本地均会返回404哦。
+
