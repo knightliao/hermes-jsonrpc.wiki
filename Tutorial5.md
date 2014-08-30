@@ -29,8 +29,7 @@ Tutorial 5 Json Protostuff RPC 撰写方法（最佳实践）
 
 	<property name="codecType" value="application/json-hermes-protostuff" />
 
-上面这个是指采用protosutff压缩协议来做JSONRPC传输。
+上面这个是指采用protosutff压缩协议来做JSONRPC传输。如果想采用GSON（默认）压缩协议来做JSONRPC传输，可以改成以下：
 
 	<property name="codecType" value="application/json-hermes-gson" />
 
-上面这个是指采用GSON（默认）压缩协议来做JSONRPC传输。
