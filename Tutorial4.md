@@ -1,4 +1,4 @@
-Tutorial 4 请求带有权限验证 Json RPC Client 撰写方法（最佳实践）
+Tutorial 4 请求带有权限验证 Json GSON RPC Client 撰写方法（最佳实践）
 =======
 
 在 [Tutorial2](https://github.com/knightliao/hermes-jsonrpc/wiki/Tutorial2) 的基础上，我们可以控制访问权限。
@@ -19,7 +19,7 @@ demo.properties:
     <bean id="demoServiceDriver"
     class="com.github.knightliao.hermesjsonrpc.client.RpcProxyFactorySpring">
         <property name="serviceInterface">
-            <value>com.github.knightliao.hermesjsonrpc.demo.client.DemoServiceDriver
+            <value>com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver
             </value>
         </property>
         <property name="serviceUrl" value="${SERVICE_URL}" />

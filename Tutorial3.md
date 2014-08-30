@@ -1,4 +1,4 @@
-Tutorial 3 带有权限验证和IP白名单的 Json RPC Server撰写方法（最佳实践）
+Tutorial 3 带有权限验证和IP白名单的 Json GSON RPC Server撰写方法（最佳实践）
 =======
 
 在 [Tutorial1](https://github.com/knightliao/hermes-jsonrpc/wiki/Tutorial1) 的基础上，我们可以控制访问权限。
@@ -10,7 +10,7 @@ Tutorial 3 带有权限验证和IP白名单的 Json RPC Server撰写方法（最
 	<bean class="com.github.knightliao.hermesjsonrpc.server.RpcExporter"
         scope="singleton">
         <property name="serviceInterfaceName"
-            value="com.github.knightliao.hermesjsonrpc.demo.server.DemoServiceDriver" />
+            value="com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver" />
         <property name="serviceBean">
             <ref bean="demoServiceProxy" />
         </property>
@@ -25,7 +25,7 @@ Tutorial 3 带有权限验证和IP白名单的 Json RPC Server撰写方法（最
     <bean class="com.github.knightliao.hermesjsonrpc.server.RpcExporter"
         scope="singleton">
         <property name="serviceInterfaceName"
-            value="com.github.knightliao.hermesjsonrpc.demo.server.DemoServiceDriver" />
+            value="com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver" />
         <property name="serviceBean">
             <ref bean="demoServiceProxy" />
         </property>

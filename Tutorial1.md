@@ -1,12 +1,12 @@
-Tutorial 1 Json RPC Server撰写方法（最佳实践）
+Tutorial 1 Json GSON RPC Server撰写方法（最佳实践）
 =======
 
 以 demos/server-demo 为例
 
 ## 提供的服务接口 ##
 
-	package com.github.knightliao.hermesjsonrpc.demo.server;
-	
+	package com.github.knightliao.hermesjsonrpc.demo;
+
 	/**
 	 * 
 	 * @author liaoqiqi
@@ -14,16 +14,76 @@ Tutorial 1 Json RPC Server撰写方法（最佳实践）
 	 */
 	public interface DemoServiceDriver {
 	
-	    int getRandom();
+	    public class Request {
+	
+	        public Request(int maxValue, int minValue) {
+	            super();
+	            this.maxValue = maxValue;
+	            this.minValue = minValue;
+	        }
+	
+	        private int maxValue;
+	
+	        public int getMaxValue() {
+	            return maxValue;
+	        }
+	
+	        public void setMaxValue(int maxValue) {
+	            this.maxValue = maxValue;
+	        }
+	
+	        public int getMinValue() {
+	            return minValue;
+	        }
+	
+	        public void setMinValue(int minValue) {
+	            this.minValue = minValue;
+	        }
+	
+	        @Override
+	        public String toString() {
+	            return "Request [maxValue=" + maxValue + ", minValue=" + minValue
+	                    + "]";
+	        }
+	
+	        private int minValue;
+	    }
+	
+	    public class Response {
+	
+	        public Response(int value) {
+	            super();
+	            this.value = value;
+	        }
+	
+	        private int value;
+	
+	        public int getValue() {
+	            return value;
+	        }
+	
+	        public void setValue(int value) {
+	            this.value = value;
+	        }
+	
+	        @Override
+	        public String toString() {
+	            return "Response [value=" + value + "]";
+	        }
+	    }
+	
+	    Response getRandom(Request seed);
 	}
+
 
 ## 提供的服务接口实现 ##
 
 	package com.github.knightliao.hermesjsonrpc.demo.server;
-	
+
 	import org.springframework.stereotype.Service;
 	
 	import com.github.knightliao.apollo.utils.common.RandomUtil;
+	import com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver;
 	
 	/**
 	 * 
@@ -33,9 +93,10 @@ Tutorial 1 Json RPC Server撰写方法（最佳实践）
 	@Service(value = "demoService")
 	public class DemoService implements DemoServiceDriver {
 	
-	    public int getRandom() {
+	    public Response getRandom(Request seed) {
 	
-	        return RandomUtil.random(0, 1000000);
+	        return new Response(RandomUtil.random(seed.getMinValue(),
+	                seed.getMaxValue()));
 	    }
 	
 	}
@@ -51,7 +112,7 @@ Tutorial 1 Json RPC Server撰写方法（最佳实践）
 	    <bean id="demoServiceProxy" parent="apiInternalProxyBase">
 	        <property name="target" ref="demoService"></property>
 	        <property name="proxyInterfaces"
-	            value="com.github.knightliao.hermesjsonrpc.demo.server.DemoServiceDriver">
+	            value="com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver">
 	        </property>
 	    </bean>
 
@@ -81,7 +142,7 @@ Tutorial 1 Json RPC Server撰写方法（最佳实践）
 
 	    <bean class="com.github.knightliao.hermesjsonrpc.server.RpcExporter" scope="singleton">
 	        <property name="serviceInterfaceName"
-	            value="com.github.knightliao.hermesjsonrpc.demo.server.DemoServiceDriver" />
+	            value="com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver" />
 	        <property name="serviceBean">
 	            <ref bean="demoServiceProxy" />
 	        </property>
@@ -97,4 +158,4 @@ Tutorial 1 Json RPC Server撰写方法（最佳实践）
 
 就可以看到本服务提供的所有接口详细信息
 
-![](http://ww2.sinaimg.cn/mw1024/60c9620fgw1ejsrcy2lo9j20lj04vdg8.jpg)
+![](http://ww2.sinaimg.cn/mw1024/60c9620fjw1ejv0ls93bjj20id043mxk.jpg)

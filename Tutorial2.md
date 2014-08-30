@@ -1,23 +1,11 @@
-Tutorial 2 Json RPC Client 撰写方法（最佳实践）
+Tutorial 2 Json GSON RPC Client 撰写方法（最佳实践）
 =======
 
 以 demos/client-demo 为例
 
 ## 提供的服务接口 ##
 	
-	package com.github.knightliao.hermesjsonrpc.demo.client;
-	
-	/**
-	 * 
-	 * @author liaoqiqi
-	 * @version 2014-8-21
-	 */
-	public interface DemoServiceDriver {
-	
-	    int getRandom();
-	}
-
-这个接口要与服务端的接口完全一致。
+参见 [Tutorial 1](https://github.com/knightliao/hermes-jsonrpc/wiki/Tutorial1)
 
 ## 添加配置文件 ##
 
@@ -50,7 +38,7 @@ demo.properties:
     <bean id="demoServiceDriver"
     class="com.github.knightliao.hermesjsonrpc.client.RpcProxyFactorySpring">
         <property name="serviceInterface">
-            <value>com.github.knightliao.hermesjsonrpc.demo.client.DemoServiceDriver
+            <value>com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver
             </value>
         </property>
         <property name="serviceUrl" value="${SERVICE_URL}" />
@@ -67,6 +55,10 @@ demo.properties:
 	import org.slf4j.Logger;
 	import org.slf4j.LoggerFactory;
 	import org.springframework.context.support.ClassPathXmlApplicationContext;
+	
+	import com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver;
+	import com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver.Request;
+	import com.github.knightliao.hermesjsonrpc.demo.DemoServiceDriver.Response;
 	
 	/**
 	 * 
@@ -99,9 +91,16 @@ demo.properties:
 	        LOG.info("start to process");
 	
 	        for (int i = 0; i < 1000; ++i) {
-	            int ret = demoServiceDriver.getRandom();
 	
-	            LOG.info(ret + "");
+	            try {
+	
+	                Response ret = demoServiceDriver.getRandom(new Request(0,
+	                        i * 10));
+	
+	                LOG.info(ret + "");
+	            } catch (Exception e) {
+	                LOG.warn(e.toString());
+	            }
 	
 	            try {
 	                Thread.sleep(1000);
