@@ -1,4 +1,3 @@
-
 ## 索引 ##
 
-无
+Welcome to the hermes-jsonrpc wiki!
